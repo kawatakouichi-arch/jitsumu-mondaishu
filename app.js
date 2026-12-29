@@ -173,7 +173,7 @@ function showQuiz(user, name) {
   reset.onclick = () => $('reset-ask').showModal();
   const help = document.createElement('p');
   help.className = 'help';
-  help.innerHTML = '文をタップすると、答えが1つずつ出ます。<br>全部出すと「進み」に記録されます。';
+  help.innerHTML = '問題文をタップすると、答えが1つずつ出ます。<br>全部出すと「進み」に記録されます。';
   $('rows-in').replaceChildren(...(quiz.items.length ? [help] : []), ...els, reset);
   $('quiz-title').textContent = name;
   count();
