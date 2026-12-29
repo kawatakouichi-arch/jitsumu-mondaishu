@@ -66,6 +66,7 @@ function show() {
   else if (trail.at(-1) !== here) trail.push(here);
 
   if ($('zoom').open) $('zoom').close();
+  if ($('reset-ask').open) $('reset-ask').close();
   for (const el of document.querySelectorAll('.screen')) el.hidden = el.id !== screen;
   if (screen === 'home') showHome(user);
   if (screen === 'quiz') showQuiz(user, name);
@@ -165,7 +166,12 @@ function showQuiz(user, name) {
     if (!start && !item.marked) start = el;
     return el;
   });
-  $('rows-in').replaceChildren(...els);
+  const reset = document.createElement('button');
+  reset.id = 'reset';
+  reset.className = 'btn';
+  reset.textContent = 'この章をリセット';
+  reset.onclick = () => $('reset-ask').showModal();
+  $('rows-in').replaceChildren(...els, reset);
   $('quiz-title').textContent = name;
   count();
   fit($('quiz-title'));
@@ -178,7 +184,9 @@ function draw(item) {
 
 function count() {
   const sum = list => list.reduce((n, i) => n + i.blanks, 0);
-  $('quiz-count').textContent = `進み ${sum(quiz.items.filter(i => i.marked))} / ${sum(quiz.items)}`;
+  const done = sum(quiz.items.filter(i => i.marked));
+  $('quiz-count').textContent = `進み ${done} / ${sum(quiz.items)}`;
+  $('reset').disabled = !done;
 }
 
 /* 押すたびに左から1つずつ答えを出す。全部出たら記録し、次に押すと隠す */
@@ -203,6 +211,15 @@ function openAll(on) {
     item.open = on ? item.blanks : 0;
     draw(item);
   }
+}
+
+/* 2周目用。開いている章の記録だけを消して、最初から始める */
+function resetSection() {
+  const user = load();
+  if (!user) return go('register');
+  delete user.done[quiz.name];
+  save(user);
+  showQuiz(user, quiz.name);
 }
 
 /* ---- 図の拡大 ---- 縦長の画面では、横長の図を90度回して大きく出す */
@@ -258,6 +275,8 @@ $('home-back').onclick = () => back('cover');
 $('quiz-back').onclick = () => back('home');
 $('show-all').onclick = () => openAll(true);
 $('hide-all').onclick = () => openAll(false);
+$('reset-no').onclick = () => $('reset-ask').close();
+$('reset-yes').onclick = () => { $('reset-ask').close(); resetSection(); };
 $('zoom-close').onclick = $('zoom-box').onclick = () => $('zoom').close();
 $('book').append(...[...new Set(sections.map(s => s.book))].map(b => new Option(b, b)));
 $('book').onchange = () => { book = $('book').value; showSections(load()); $('sections').scrollTop = 0; };
