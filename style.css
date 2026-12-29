@@ -186,7 +186,7 @@ h1, p, ul { margin: 0; padding: 0; }
 #zoom .btn { width: min(100% - 8px, 720px); margin: 0 auto; flex-shrink: 0; }
 
 /* 起動時のロゴ。引継書アプリ（768×1024を画面に合わせて縮小）と同じ見え方にする */
-#intro { position: fixed; inset: 0; z-index: 10; background: #fafbfc; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: min(3.125vw, 2.344vh); }
+#intro { position: fixed; inset: 0; z-index: 10; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: min(3.125vw, 2.344vh); }
 #intro svg { width: 12.5em; height: 2.917em; }
 #intro p { width: 4.375em; margin-top: .667em; font: 1em "Open Sans", "Segoe UI", "Helvetica Neue", sans-serif; color: #66707f; }
 
