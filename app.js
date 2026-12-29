@@ -88,7 +88,7 @@ function showHome(user) {
   const last = sections.find(s => s.name === user.last) ?? sections[0];
   const started = Object.values(user.done).some(list => list.length);
   const d = new Date(user.date);
-  $('greeting').textContent = `お疲れ様です。${user.name}さん、\n本日も勉強、頑張りましょう。`;
+  $('greeting').textContent = `${user.name}さん、お疲れ様です。\n今日も1問ずつ進めましょう。`;
   $('last-date').textContent = '最後に勉強した日　' +
     [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('/');
   $('continue-label').textContent = started ? '前回の続きから' : 'はじめる';
