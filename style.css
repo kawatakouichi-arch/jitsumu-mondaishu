@@ -141,6 +141,7 @@ h1, p, ul { margin: 0; padding: 0; }
 #rows-in > .h2 { font-size: 20px; line-height: 1.4; margin: 16px 0 4px; padding: 0 0 6px; border-bottom: 2px solid var(--main); }
 #rows-in > .q { font-size: 17px; line-height: 1.6; margin-top: 20px; }
 #rows-in > .h3 { font-size: 17px; line-height: 1.5; margin-top: 8px; }
+#rows-in > .help { font-size: 16px; line-height: 1.5; color: var(--sub); }
 #rows-in > .h4 { font-size: 16px; line-height: 1.5; font-weight: normal; color: var(--sub); }
 .p { line-height: 2.1; text-indent: 1em; }
 .item { display: flex; line-height: 2.1; }

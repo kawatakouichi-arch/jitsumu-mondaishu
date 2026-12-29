@@ -171,7 +171,10 @@ function showQuiz(user, name) {
   reset.className = 'btn';
   reset.textContent = 'この章をリセット';
   reset.onclick = () => $('reset-ask').showModal();
-  $('rows-in').replaceChildren(...els, reset);
+  const help = document.createElement('p');
+  help.className = 'help';
+  help.innerHTML = '文をタップすると、答えが1つずつ出ます。<br>全部出すと「進み」に記録されます。';
+  $('rows-in').replaceChildren(...(quiz.items.length ? [help] : []), ...els, reset);
   $('quiz-title').textContent = name;
   count();
   fit($('quiz-title'));
